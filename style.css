@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+    --sky-gradient: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+    --cloud-white: rgba(255, 255, 255, 0.85);
+    --gold-accent: #d4af37;
+    --drone-cyan: #06b6d4;
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+    body {
+        @apply antialiased text-slate-200 bg-slate-950;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: 'Playfair Display', serif;
+    }
+}
+
+@layer components {
+    .cloud-canvas {
+        background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    }
+
+    .glass-panel {
+        @apply backdrop-blur-xl bg-white/5 border border-white/10;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .premium-button {
+        @apply relative overflow-hidden transition-all duration-500 border border-white/20 px-8 py-3 bg-white/5 backdrop-blur-md hover:bg-white/10 hover:border-white/40;
+    }
+
+    .premium-button::after {
+        content: '';
+        @apply absolute inset-0 opacity-0 transition-opacity duration-500;
+        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    }
+
+    .premium-button:hover::after {
+        @apply opacity-100;
+        animation: shine 1.5s infinite;
+    }
+
+    .drone-path {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: draw 4s ease-in-out forwards;
+    }
+}
+
+@layer utilities {
+    .text-glow {
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    }
+
+    .bg-mesh {
+        background-color: #0f172a;
+        background-image: 
+            radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.3) 0, transparent 50%), 
+            radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.1) 0, transparent 50%),
+            radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.2) 0, transparent 50%);
+    }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes drift {
+    0% { transform: translateX(-5%); opacity: 0.3; }
+    50% { opacity: 0.6; }
+    100% { transform: translateX(5%); opacity: 0.3; }
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.cloud-morph {
+    filter: url(#goo);
+    animation: float 8s ease-in-out infinite;
+}
+
+.drifting-element {
+    animation: drift 20s ease-in-out infinite alternate;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
+
+.perspective-text {
+    transform: perspective(1000px) rotateX(10deg);
+}
+
+.hero-gradient-overlay {
+    background: linear-gradient(0deg, #020617 0%, transparent 100%);
+}
+
+.drone-dot {
+    width: 4px;
+    height: 4px;
+    @apply bg-cyan-400 rounded-full;
+    box-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee;
+}
+
+.sculpture-card {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sculpture-card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.mask-fade-edges {
+    mask-image: radial-gradient(circle, black 0%, transparent 70%);
+}
+
+[data-scroll] {
+    transition: opacity 1s translateY 1s;
+}
+
+[data-scroll="in"] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-scroll="out"] {
+    opacity: 0;
+    transform: translateY(20px);
+}
