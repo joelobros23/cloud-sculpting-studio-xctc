@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Vision | Nimbus Sculpt Cloud Artistry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;600&display=swap');
+        body { font-family: 'Lexend+Deca', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-white/70 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter text-blue-600">NIMBUS SCULPT</a>
+            <div class="hidden md:flex space-x-8 font-medium">
+                <a href="index.html" class="hover:text-blue-600 transition">Home</a>
+                <a href="gallery.html" class="hover:text-blue-600 transition">Gallery</a>
+                <a href="booking.html" class="text-blue-600 underline underline-offset-4">Book Event</a>
+            </div>
+            <button class="md:hidden text-2xl">☰</button>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2">
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">Reserve the <span class="text-blue-500">Heavens.</span></h1>
+                <p class="text-xl text-slate-600 mb-8">Our specialized drone fleet is ready to transform the atmosphere of your next event. Secure your date for a truly ethereal experience.</p>
+            </div>
+            <div class="md:w-1/2 relative">
+                <img src="https://images.pexels.com/photos/12262753/pexels-photo-12262753.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Cloudscape" class="rounded-3xl shadow-2xl">
+                <div class="absolute -bottom-6 -left-6 glass p-6 rounded-2xl shadow-xl hidden md:block">
+                    <p class="font-bold">Next Available Date</p>
+                    <p class="text-blue-600">October 14, 2023</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-20 px-6 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-slate-50 rounded-3xl p-8 md:p-12 shadow-inner border border-slate-100">
+                <form id="bookingForm" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="flex flex-col gap-2">
+                        <label class="font-semibold text-sm uppercase tracking-wider">Full Name</label>
+                        <input type="text" placeholder="John Doe" class="p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-semibold text-sm uppercase tracking-wider">Email Address</label>
+                        <input type="email" placeholder="john@example.com" class="p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-semibold text-sm uppercase tracking-wider">Event Type</label>
+                        <select class="p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
+                            <option>Wedding Celebration</option>
+                            <option>Corporate Branding</option>
+                            <option>Private Proposal</option>
+                            <option>Product Launch</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-semibold text-sm uppercase tracking-wider">Event Date</label>
+                        <input type="date" class="p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    </div>
+                    <div class="md:col-span-2 flex flex-col gap-2">
+                        <label class="font-semibold text-sm uppercase tracking-wider">Design Concept</label>
+                        <textarea rows="4" placeholder="Describe the shapes, logos, or messages you want sculpted in the clouds..." class="p-4 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input type="checkbox" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">I understand that cloud sculpting is subject to meteorological conditions and local airspace regulations.</span>
+                        </label>
+                    </div>
+                    <div class="md:col-span-2 mt-4">
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-xl transition shadow-lg shadow-blue-200 uppercase tracking-widest">Request Consultation</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Inspiration Gallery</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://images.pexels.com/photos/30528272/pexels-photo-30528272.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Cloud Art" class="h-64 w-full object-cover rounded-2xl">
+                <img src="https://images.pexels.com/photos/16356229/pexels-photo-16356229.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Sky Service" class="h-64 w-full object-cover rounded-2xl">
+                <img src="https://images.pexels.com/photos/34350882/pexels-photo-34350882.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Drone View" class="h-64 w-full object-cover rounded-2xl">
+                <img src="https://images.pexels.com/photos/13185940/pexels-photo-13185940.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Event Sky" class="h-64 w-full object-cover rounded-2xl">
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-slate-800 pb-12">
+            <div>
+                <h3 class="text-2xl font-bold mb-6 tracking-tighter">NIMBUS SCULPT</h3>
+                <p class="text-slate-400">The world's first premium cloud manipulation agency for high-end events.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Explore</h4>
+                <ul class="space-y-4 text-slate-400">
+                    <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+                    <li><a href="gallery.html" class="hover:text-white transition">Gallery</a></li>
+                    <li><a href="booking.html" class="hover:text-white transition">Booking</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Contact</h4>
+                <p class="text-slate-400 mb-2">Atmosphere Plaza, Level 99</p>
+                <p class="text-slate-400">hello@nimbussculpt.com</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between text-slate-500 text-sm italic">
+            <p>&copy; 2023 Nimbus Sculpt. All rights reserved.</p>
+            <p>Sculpting the future, one cloud at a time.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
